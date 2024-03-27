@@ -2,8 +2,9 @@ function refs = referenceGenerator(p_i,p_f,t,TF,a)
     import casadi.*
 
     %load trajectory function
-    OriTraj = Function.load('../code_gen/OriTraj.casadi');
-    R = Function.load('../code_gen/R.casadi');
+    OriTraj = Function.load('OriTraj.casadi');
+    R = Function.load('R.casadi');
+
 
     %
     ax = a(:,1);
