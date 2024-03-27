@@ -48,7 +48,7 @@ p_f =  SX.sym('p_f',3,1);
 %% Get scenario specific data
 
 % simulation parameters
-data = ValidateFrameworkScenario();
+data = ValidateFrameworkScenario(pi,pf);
 T = data.T;
 dt = data.dt;
 

@@ -6,35 +6,28 @@ Closed-loop-State-Sensitivity-CLSS
 ## Description
 This project houses an example that shows how the closed-loop state sensitivity approach can be used to compute "tubes" centered around the nominal evolution of the state. These tubes represent the effect of the uncertainity of model parameters and initial states on the nominal prediction of the robot behavior. 
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
 ## Dependancies
 
 This project depends on Matlab & Casadi, It was developed and tested using Matlab 2021b and Casadi v3.5. (It was later tested on Casadi v3.6.5)
 
 Install Matlab via their website: https://nl.mathworks.com/products/matlab.html
+
 Install Casadi via their website: https://web.casadi.org/get/
 
 ## Usage
 
-To run the example, two steps are required. 
+* open the closed-loop-state-sensitivity-clss project folder 
+* run the init_proj.m script inorder to add the necessary folders to the matlab path 
+* run the run_code_gen.m inorder to prepare the Casadi functions which will be later run for propagating the robot and sensitivity dynamics 
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+* Now, you can run the trajectory examples and inspect the produced tubes. This is done by running the CLSS_example.m . You will be asked for the robot initial position and final position. The trajectory will be simulated and the tubes computed and ploted. 
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+* Note: As long as you dont clear the workspace you can re-run the examples.  
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+* The prediction horizion is defined in scenario/ValidateFrameworkScenario.m 
+** data.T := prediction horizon 
+** data.dt := simulation time-step
+If you change those variables, you need to re-run run_code_gen.m
 
 ## Authors and acknowledgment
 Show your appreciation to those who have contributed to the project.
@@ -42,5 +35,3 @@ Show your appreciation to those who have contributed to the project.
 ## License
 For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

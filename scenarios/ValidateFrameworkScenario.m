@@ -1,4 +1,4 @@
-function data = ValidateFrameworkScenario()
+function data = ValidateFrameworkScenario(pi,pf)
 
     %% robot nominal physical parameters
     %%tilthex parameters
@@ -43,11 +43,18 @@ function data = ValidateFrameworkScenario()
     PIcsi_0 = zeros(ncsi,np_u);
     PSI_0 = eye(nx);
     PSIcsi_0 = zeros(ncsi,nx);
-    x0 = [-0.28;0.92;0.6;0;0;0;0;0;0;0;0;0];
+    %x0 = [-0.28;0.92;0.6;0;0;0;0;0;0;0;0;0];
+    x0 = [pi;0;0;0;0;0;0;0;0;0];
     csi0 = [0;0;0;0;0;0];
-
     br_pi = x0(1:3);
-    br_pf = [1.18;-0.99;1.0];
+    %br_pf = [1.18;-0.99;1.0];
+    br_pf = pf;
+
+    %load('ramflightlab_tube_valid.mat');
+    %load('ramflightlab_payload_obstacle_robust_rep2.mat')
+    a0 = [0;0;6;-15;10;0;0;0];
+    a = [a0 a0 a0 zeros(8,1) zeros(8,1) zeros(8,1)];
+
     
     %% Uncertainity ranges 
 
@@ -66,7 +73,7 @@ function data = ValidateFrameworkScenario()
 
     
     %% Reference Trajectory 
-    data.T = 3;
+    data.T = 4;
     data.dt = 0.01;
     
 
@@ -91,6 +98,7 @@ function data = ValidateFrameworkScenario()
     data.del_p = range_p;
     data.W_pi = W_pi;
     data.W_psi = W_psi;
+    data.a = a;
 
 
 end

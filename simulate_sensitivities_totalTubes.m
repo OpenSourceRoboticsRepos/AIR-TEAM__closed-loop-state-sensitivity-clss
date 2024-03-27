@@ -1,7 +1,7 @@
 import casadi.*
 
 %% Import Scenario
-data = ValidateFrameworkScenario();
+data = ValidateFrameworkScenario(pi,pf);
 x0  = data.state_ic;
 PI_0 = data.PI_ic;
 PI_csi_0 = data.PI_csi_ic;
@@ -14,13 +14,13 @@ K = data.controller_gains;
 x_obs =  data.obstacle_position;
 p_i = data.p_initial;
 p_f = data.p_final;
-
+a0 = data.a;
 
 %% Load Desired Trajectory
 %load('ramflightlab_tube_valid.mat');
-load('ramflightlab_payload_obstacle_robust_rep2.mat')
-a = [ax_traj ay_traj az_traj aroll_traj apitch_traj ayaw_traj];
-
+%load('ramflightlab_payload_obstacle_robust_rep2.mat')
+%a = [ax_traj ay_traj az_traj aroll_traj apitch_traj ayaw_traj];
+a = a0;
 %% Load Dynamics simulation function
 %tic
 %SimSensitivityDynamics = Function.load('code_gen/SimSensitivityDynamics.casadi');
@@ -30,7 +30,7 @@ tic
 [x_evo,u_evo,y_evo,PI_evo,PSI_evo,y_tube_pi,u_tube_pi,x_tube_pi] = ...
 SimSensitivityDynamics(x0,PSI_csi_0,params_n,W_pi,W_psi,K,x_obs,p_i,p_f,a);
 val = toc;
-disp('done in')
+disp('Done. Time elapsed in seconds')
 disp(val);
 
 disp('Saving Data for Processing and Plotting')
@@ -51,13 +51,3 @@ for i=1:size(u_evo,2)
     u_lower = [u_lower u_evo(:,i)-u_tube(:,i)];
 end
 disp('Done')
-
-
-%save('data/predicted_tubes/temp_est_tubes.mat','x_upper','x_lower','u_upper','u_lower');
-
-
-%save('data/tube_validation_exp/estimated_tubes.mat','x_upper','x_lower','u_upper','u_lower');
-%save('data/inverse_sens_data/estimated_sens_data.mat','x_upper','x_lower','u_upper','u_lower','x_evo','PI_evo','PSI_evo');
-%save('data/tube_validation_exp/estimated_sens_data_nu_ellipsoid_PID.mat','x_upper','x_lower','u_upper','u_lower','x_evo','PI_evo','PSI_evo');
-%save('data/tube_validation_exp/double_check.mat','x_upper','x_lower','u_upper','u_lower','x_evo','PI_evo','PSI_evo');
-
