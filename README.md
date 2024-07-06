@@ -22,6 +22,33 @@ Install Casadi via their website: https://web.casadi.org/get/
 
 * Now, you can run the trajectory examples and inspect the produced tubes. This is done by running the CLSS_example.m . You will be asked for the robot initial position and final position. The trajectory will be simulated and the tubes computed and ploted. 
 
+* Below you find an example of the Matlab terminal for 1 instance of the test
+-----------------------------------------------------------------------------
+
+Enter uav initial position 
+[1;0;2]
+
+Enter uav final position 
+[1.2;0.5;3]
+
+Starting test...
+Propagating Uncertainity Along Trajectory ...
+Done. Time elapsed in seconds
+    0.0550
+
+Saving Data for Processing and Plotting
+Done
+ 
+Evaluating 500 Monte Carlo Samples for testing
+Done
+ 
+Generating Plots
+Done
+
+------------------------------------------------------------------
+
+
+
 * Note: As long as you dont clear the workspace, you can re-run CLSS_example.m from arbitrary initial and final positons
 
 * The prediction horizion is defined in scenario/ValidateFrameworkScenario.m 
