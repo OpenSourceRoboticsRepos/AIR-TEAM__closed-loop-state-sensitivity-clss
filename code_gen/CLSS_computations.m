@@ -67,6 +67,7 @@ az = SX.sym('az',8,1);
 aroll = SX.sym('aroll',8,1);
 apitch = SX.sym('apitch',8,1);
 ayaw = SX.sym('ayaw',8,1);
+T_traj = SX.sym('T_traj');
 
 a = [ax ay az aroll apitch ayaw];
 
@@ -103,7 +104,7 @@ y_tube_psi = [];
 for i=1:N
     
     %%computing reference signal
-    r_i = referenceGenerator(p_i,p_f,t,T,a);
+    r_i = referenceGenerator(p_i,p_f,t,T_traj,a);
 
     %%computing control input 
     g_i = f_csi(x0,csi0,r_i,params_n);
@@ -158,6 +159,10 @@ for i=1:N
     u_bounds_pi_psi = computeTotalTubes(Th,phi,W_pi,W_psi,[1 nu],[1, np_u],[1, nx_u]);
     x_bounds_pi_psi = computeTotalTubes(PI_i,PSI_i,W_pi,W_psi,[1 nx],[1, np_u],[1, nx_u]);
 
+%     y_bounds_pi_psi = l_inf_computeTotalTubes(PIy,PSIy,W_pi,W_psi,[1 6],[1, np_u],[1, nx_u]);
+%     u_bounds_pi_psi = l_inf_computeTotalTubes(Th,phi,W_pi,W_psi,[1 nu],[1, np_u],[1, nx_u]);
+%     x_bounds_pi_psi = l_inf_computeTotalTubes(PI_i,PSI_i,W_pi,W_psi,[1 nx],[1, np_u],[1, nx_u]);
+
 
     y_tube_pi = [y_tube_pi y_bounds_pi_psi];
     u_tube_pi = [u_tube_pi u_bounds_pi_psi];
@@ -172,7 +177,7 @@ disp(val)
 
 disp('Creating Casadi Function for Sensivity Rollout')
 tic
-SimSensitivityDynamics = Function('SimSensitivityDynamics',{x_0,PSIcsi_0,params_n,W_pi,W_psi,K,x_obs,p_i,p_f,a},...
+SimSensitivityDynamics = Function('SimSensitivityDynamics',{x_0,PSIcsi_0,params_n,W_pi,W_psi,K,x_obs,p_i,p_f,a,T_traj},...
 {x_evo,u_evo,y_evo,PI_evo,PSI_evo,y_tube_pi,u_tube_pi,x_tube_pi});
 val = toc;
 disp('Done, Time elapsed in seconds ')

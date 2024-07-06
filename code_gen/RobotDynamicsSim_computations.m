@@ -59,6 +59,7 @@ az = SX.sym('az',8,1);
 aroll = SX.sym('aroll',8,1);
 apitch = SX.sym('apitch',8,1);
 ayaw = SX.sym('ayaw',8,1);
+T_traj = SX.sym('T_traj');
 
 a = [ax ay az aroll apitch ayaw];
 
@@ -81,7 +82,7 @@ y_evo = [];
 for i=1:N
     
     %%computing reference signal
-    r_i = referenceGenerator(p_i,p_f,t,T,a);
+    r_i = referenceGenerator(p_i,p_f,t,T_traj,a);
 
     %%computing control input 
     g_i = f_csi(x0,csi0,r_i,params_c);
@@ -112,7 +113,7 @@ disp(val)
 
 disp('Creating Casadi Function for Dynamics Rollout')
 tic
-SimDynamics = Function('SimDynamics',{x_0,params_n,params_c,K,x_obs,p_i,p_f,a},...
+SimDynamics = Function('SimDynamics',{x_0,params_n,params_c,K,x_obs,p_i,p_f,a,T_traj},...
 {x_evo,u_evo,y_evo});
 val = toc;
 disp('Done, Time elapsed in seconds ')

@@ -26,16 +26,21 @@ function data = ValidateFrameworkScenario(pi,pf)
         Ix;Iy;Iz;...
         com_off;0;0;0;0;0;0];  
 
-    idx_up = [1;25;26;27;3;4;5;6;7;8;...
-              9;10;11;12;13;14;...
-              16;17;18;19;20;21];
+%     idx_up = [1;25;26;27;3;4;5;6;7;8;...
+%               9;10;11;12;13;14;...
+%               16;17;18;19;20;21];
+
+    idx_up = [1;25;26;27];
+
+%      idx_up = [1;25;26;27;3;4;5;6;7;8;...
+%                16;17;18;19;20;21];
         
     %% controller gains
     K = [12;8;12;7;7;6;10;10;10;200;200;150;50;50;50;80;80;80]; %PID
 
     %% system dimensions
     nx = 12;
-    np_u = 22; 
+    np_u = size(idx_up,1); 
     ncsi = 6;
 
     %% initial conditions
@@ -52,28 +57,44 @@ function data = ValidateFrameworkScenario(pi,pf)
 
     %load('ramflightlab_tube_valid.mat');
     %load('ramflightlab_payload_obstacle_robust_rep2.mat')
+    
+    %load('/home/amr/workspace/AIR-TEAM/closed-loop-state-sensitivity-clss/test_trajectory.mat')
+    load('/home/amr/workspace/AIR-TEAM/closed-loop-state-sensitivity-clss/test_trajectory_robust.mat')
+
     a0 = [0;0;6;-15;10;0;0;0];
     a = [a0 a0 a0 zeros(8,1) zeros(8,1) zeros(8,1)];
-
+    %a = [ax_traj ay_traj az_traj aroll_traj apitch_traj ayaw_traj];
+    data.T_traj = T_opt;
     
     %% Uncertainity ranges 
 
+%     range_p = [0.2230;...
+%                 0.01;0.01;0.01;...
+%                 1.15e-4*ones(6,1);...
+%                 2.3884e-06*ones(6,1);...
+%                 deg2rad(2)*ones(6,1)];
+
+%     range_p = [0.2230;...
+%                 0.01;0.01;0.01;...
+%                 1.15e-4*ones(6,1);...
+%                 deg2rad(2)*ones(6,1)];
+
     range_p = [0.2230;...
-                0.01;0.01;0.01;...
-                1.15e-4*ones(6,1);...
-                2.3884e-06*ones(6,1);...
-                deg2rad(2)*ones(6,1)];
+               0.01;0.01;0.01];
+
 
     W_pi  = diag(range_p).^2;
 
-    range_x0 = [0.2;0.2;0.2;...
-        deg2rad(2);deg2rad(2);deg2rad(2)];
+%     range_x0 = [0.2;0.2;0.2;...
+%         deg2rad(2);deg2rad(2);deg2rad(2)];
 
+    range_x0 = [0.1;0.1;0.1];
+    
     W_psi  = diag(range_x0).^2;
 
     
     %% Reference Trajectory 
-    data.T = 4;
+    data.T = 3;
     data.dt = 0.01;
     
 
@@ -98,6 +119,7 @@ function data = ValidateFrameworkScenario(pi,pf)
     data.del_p = range_p;
     data.W_pi = W_pi;
     data.W_psi = W_psi;
+    data.csi0 = csi0;
     data.a = a;
 
 

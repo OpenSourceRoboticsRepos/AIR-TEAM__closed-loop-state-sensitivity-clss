@@ -15,6 +15,7 @@ x_obs =  data.obstacle_position;
 p_i = data.p_initial;
 p_f = data.p_final;
 a0 = data.a;
+T_traj = data.T_traj;
 
 %% Load Desired Trajectory
 %load('ramflightlab_tube_valid.mat');
@@ -28,7 +29,7 @@ a = a0;
 
 tic
 [x_evo,u_evo,y_evo,PI_evo,PSI_evo,y_tube_pi,u_tube_pi,x_tube_pi] = ...
-SimSensitivityDynamics(x0,PSI_csi_0,params_n,W_pi,W_psi,K,x_obs,p_i,p_f,a);
+SimSensitivityDynamics(x0,PSI_csi_0,params_n,W_pi,W_psi,K,x_obs,p_i,p_f,a,T_traj);
 val = toc;
 disp('Done. Time elapsed in seconds')
 disp(val);

@@ -2,8 +2,8 @@ function refs = referenceGenerator(p_i,p_f,t,TF,a)
     import casadi.*
 
     %load trajectory function
-    OriTraj = Function.load('OriTraj.casadi');
-    R = Function.load('R.casadi');
+    OriTraj = Function.load('/home/amr/workspace/AIR-TEAM/closed-loop-state-sensitivity-clss/code_gen/OriTraj.casadi');
+    R = Function.load('/home/amr/workspace/AIR-TEAM/closed-loop-state-sensitivity-clss/code_gen/R.casadi');
 
 
     %
@@ -15,8 +15,13 @@ function refs = referenceGenerator(p_i,p_f,t,TF,a)
     ayaw = a(:,6);
     
     %%computing reference signals
-   %tau_curr = if_else(t>=TF,1,t/TF);
-   tau_curr = t/TF;
+   tau_curr = if_else(t>=TF,1,t/TF);
+%    if t>=TF
+%        tau_curr = 1;
+%    else
+%        tau_curr = t/TF;
+%    end
+   %tau_curr = t/TF;
 
    ref_x = R('in_p',p_i(1),'out_p',p_f(1),'coeff',ax,'norm_time',tau_curr,'TT',TF);
    ref_y = R('in_p',p_i(2),'out_p',p_f(2),'coeff',ay,'norm_time',tau_curr,'TT',TF);
