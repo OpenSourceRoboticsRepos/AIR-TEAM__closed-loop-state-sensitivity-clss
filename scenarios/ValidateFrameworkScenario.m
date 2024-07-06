@@ -59,7 +59,7 @@ function data = ValidateFrameworkScenario(pi,pf)
     %load('ramflightlab_payload_obstacle_robust_rep2.mat')
     
     %load('/home/amr/workspace/AIR-TEAM/closed-loop-state-sensitivity-clss/test_trajectory.mat')
-    load('/home/amr/workspace/AIR-TEAM/closed-loop-state-sensitivity-clss/test_trajectory_robust.mat')
+    %load('/home/amr/workspace/AIR-TEAM/closed-loop-state-sensitivity-clss/test_trajectory_robust.mat')
 
     a0 = [0;0;6;-15;10;0;0;0];
     a = [a0 a0 a0 zeros(8,1) zeros(8,1) zeros(8,1)];

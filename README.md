@@ -22,7 +22,7 @@ Install Casadi via their website: https://web.casadi.org/get/
 
 * Now, you can run the trajectory examples and inspect the produced tubes. This is done by running the CLSS_example.m . You will be asked for the robot initial position and final position. The trajectory will be simulated and the tubes computed and ploted. 
 
-* Note: As long as you dont clear the workspace you can re-run the examples.  
+* Note: As long as you dont clear the workspace, you can re-run CLSS_example.m from arbitrary initial and final positons
 
 * The prediction horizion is defined in scenario/ValidateFrameworkScenario.m 
 ** data.T := prediction horizon 
@@ -30,8 +30,7 @@ Install Casadi via their website: https://web.casadi.org/get/
 If you change those variables, you need to re-run run_code_gen.m
 
 ## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+TBD
 
 ## License
-For open source projects, say how it is licensed.
-
+TBD
