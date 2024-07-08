@@ -63,8 +63,10 @@ function data = ValidateFrameworkScenario(pi,pf)
 
     a0 = [0;0;6;-15;10;0;0;0];
     a = [a0 a0 a0 zeros(8,1) zeros(8,1) zeros(8,1)];
+    data.T_traj = 3;
+
     %a = [ax_traj ay_traj az_traj aroll_traj apitch_traj ayaw_traj];
-    data.T_traj = T_opt;
+    %data.T_traj = T_opt;
     
     %% Uncertainity ranges 
 

@@ -159,9 +159,9 @@ for i=1:N
     u_bounds_pi_psi = computeTotalTubes(Th,phi,W_pi,W_psi,[1 nu],[1, np_u],[1, nx_u]);
     x_bounds_pi_psi = computeTotalTubes(PI_i,PSI_i,W_pi,W_psi,[1 nx],[1, np_u],[1, nx_u]);
 
-%     y_bounds_pi_psi = l_inf_computeTotalTubes(PIy,PSIy,W_pi,W_psi,[1 6],[1, np_u],[1, nx_u]);
-%     u_bounds_pi_psi = l_inf_computeTotalTubes(Th,phi,W_pi,W_psi,[1 nu],[1, np_u],[1, nx_u]);
-%     x_bounds_pi_psi = l_inf_computeTotalTubes(PI_i,PSI_i,W_pi,W_psi,[1 nx],[1, np_u],[1, nx_u]);
+    %y_bounds_pi_psi = MaxComputeTotalTubes(PIy,PSIy,W_pi,W_psi,[1 6],[1, np_u],[1, nx_u]);
+    %u_bounds_pi_psi = MaxComputeTotalTubes(Th,phi,W_pi,W_psi,[1 nu],[1, np_u],[1, nx_u]);
+    %x_bounds_pi_psi = MaxComputeTotalTubes(PI_i,PSI_i,W_pi,W_psi,[1 nx],[1, np_u],[1, nx_u]);
 
 
     y_tube_pi = [y_tube_pi y_bounds_pi_psi];

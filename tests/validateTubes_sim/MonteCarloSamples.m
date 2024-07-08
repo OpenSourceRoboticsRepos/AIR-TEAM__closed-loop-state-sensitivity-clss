@@ -13,7 +13,7 @@ range_mat_x0 = diag(data.del_x0);
 
 range_vec = [data.del_p;data.del_x0];
 
-SCALE_TO_ELLIPSOID = 0;
+SCALE_TO_ELLIPSOID = 1;
 
 % simulation parameters
 T = data.T;
@@ -37,8 +37,6 @@ a0 = data.a;
 T_traj = data.T_traj;
 
 %% Load Desired Trajectory
-%load('ramflightlab_tube_valid.mat');
-%load('ramflightlab_payload_obstacle_robust_rep2.mat')
 %a = [ax_traj ay_traj az_traj aroll_traj apitch_traj ayaw_traj];
 a  = a0;
 %% Simulation 
@@ -53,16 +51,15 @@ y_runs = zeros(6,N,N_runs);
 for i=1:N_runs
 
     % sample params from uniform params_distrib
-%     delta = sample_unifromDist(range_mat);
-%      delta_x0 = sample_unifromDist(range_mat_x0);
-%      nu = delta_x0;
-%     nu = [delta;delta_x0];
+     delta = sample_unifromDist(range_mat);
+     delta_x0 = sample_unifromDist(range_mat_x0);
+     nu = [delta;delta_x0];
 
-    point = sample_ellipsoid(range_vec,params_n,idx_up);
-    nu = point;
+    %  point = sample_ellipsoid(range_vec,params_n,idx_up);
+    %  nu = point;
 
-   % nu_ellipsoid_matrix = blkdiag(range_mat,range_mat_x0);
-   % nu_ellipsoid_matrix = blkdiag(range_mat_x0);
+    nu_ellipsoid_matrix = blkdiag(range_mat,range_mat_x0);
+    % nu_ellipsoid_matrix = blkdiag(range_mat_x0);
 
     % scaling down the pertubation such that 
     % they lie within the ellipsoid
@@ -86,11 +83,8 @@ for i=1:N_runs
         for j=1:size(idx_up,1)
             params(idx_up(j)) = params(idx_up(j)) + nu(j);
         end
-        %x0 = x0_n + [delta_x0;0;0;0;0;0;0;0;0;0];
-        x0 = x0_n + [nu(5:7);0;0;0;0;0;0;0;0;0];
-        %x0 = x0_n + [nu;0;0;0;0;0;0;0;0;0];
-
-
+        x0 = x0_n + [delta_x0;0;0;0;0;0;0;0;0;0];
+        %x0 = x0_n + [nu(5:7);0;0;0;0;0;0;0;0;0];
     end
     params_c =  params_n;
 

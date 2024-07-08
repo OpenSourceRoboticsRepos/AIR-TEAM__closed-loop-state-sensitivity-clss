@@ -30,7 +30,8 @@ function robot = Tilthex()
     rc  = params(25:27); %uav+object CoM offset
     W_ext = params(28:33);%external disturbances
 
-    params_u = [m_v;rc;k_f;k_t;alpha];
+    %params_u = [m_v;rc;k_f;k_t;alpha];
+    params_u = [m_v;rc];
     np_u = size(params_u,1);
     
     params_c = SX.sym('params_c', np, 1);
@@ -189,7 +190,7 @@ function robot = Tilthex()
     robot.dim.ng = ng;
     robot.dim.np = np;
     robot.dim.np_u = np_u;
-    robot.dim.nx_u = 6;
+    robot.dim.nx_u = 3;
 
 
     robot.PI_dynamics = PI_dt;

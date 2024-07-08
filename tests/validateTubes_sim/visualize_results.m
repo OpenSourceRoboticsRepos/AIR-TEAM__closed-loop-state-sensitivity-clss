@@ -8,6 +8,8 @@
 
 %load('data/tube_validation_exp/sim_tube_results_large_dataset_nu_ellipsoid_PID_unscaled.mat');
 
+ORIENTATION_PLOTS = 0;
+REFORMATED_PLOTS = 0;
 
 %% visualization parameters 
 tube_linewidth = 2.5;
@@ -108,6 +110,7 @@ hold off
 
 
 %% roll-pitch-yaw
+if ORIENTATION_PLOTS
 figure
 subplot(2,3,1)
 hold on 
@@ -185,6 +188,8 @@ grid on
 %ylabel('angle (deg)',fontsize=axisfont) 
 xlabel('time (sec)',fontsize=axisfont) 
 hold off
+
+end
 
 %% plot control inputs first 3
 time_u = time_q(:,1:end-1);
@@ -382,6 +387,8 @@ hold off
 
 %%
 
+if REFORMATED_PLOTS
+
 figure
 
 subplot(1,3,1)
@@ -431,7 +438,11 @@ grid on
 xlabel('time (sec)',fontsize=axisfont) 
 hold off
 
+end
+
 %%
+
+if REFORMATED_PLOTS
 
 time_q = 0:0.01:3;
 axisfont = 18;
@@ -470,6 +481,7 @@ grid on
 %xlabel('time (sec)',fontsize=axisfont) 
 ylabel('[m]',fontsize=axisfont) 
 hold off
+
  
 
 
@@ -487,3 +499,5 @@ grid on
 ylabel('[m]',fontsize=axisfont) 
 xlabel('[s]',fontsize=axisfont) 
 hold off
+
+end
